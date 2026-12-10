@@ -48,6 +48,9 @@ BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/dtbo.img
 BOARD_INCLUDE_DTB_IN_BOOTIMG := false
 BOARD_INCLUDE_RECOVERY_DTBO := true
 
+# Move Recovery to Vendor Boot (Crucial for Android 12/13 vendor_boot recovery)
+BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
+
 # Dynamic / Super Partitions
 BOARD_SUPER_PARTITION_SIZE := 5872025600
 BOARD_SUPER_PARTITION_GROUPS := unisoc_dynamic_partitions
