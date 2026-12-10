@@ -65,9 +65,23 @@ TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
 BOARD_USERDATAIMAGE_FILE_SYSTEM_TYPE := f2fs
 
-# Virtual A/B
+# Virtual A/B & Slot Select Partitions
 AB_OTA_UPDATER := true
 ENABLE_VIRTUAL_AB := true
+AB_OTA_PARTITIONS += \
+    boot \
+    dtbo \
+    vbmeta \
+    vbmeta_system \
+    vbmeta_vendor \
+    vbmeta_product \
+    vbmeta_system_ext \
+    system \
+    system_ext \
+    vendor \
+    odm \
+    product \
+    vendor_dlkm
 
 # Recovery
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
