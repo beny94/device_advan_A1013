@@ -13,7 +13,6 @@ env:
   DEVICE_PATH: 'device/advan/A1013'
   DEVICE_NAME: 'A1013'
   MAKEFILE_NAME: 'twrp_A1013'
-  BUILD_TARGET: 'recoveryimage'
 
 jobs:
   build:
@@ -40,7 +39,8 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             build-essential libncurses5 curl rsync git repo \
             libssl-dev python3 python-is-python3 bison flex \
-            bc zip tar gawk ca-certificates openssh-client libxml2-utils
+            bc zip tar gawk ca-certificates openssh-client libxml2-utils \
+            lz4 liblz4-tool cpio openjdk-11-jdk
           git config --global user.name "GitHub Actions"
           git config --global user.email "actions@github.com"
 
@@ -63,9 +63,10 @@ jobs:
         run: |
           cd ~/work/build
           export ALLOW_MISSING_DEPENDENCIES=true
+          export TWRP_READ_ONLY_MOUNT=true
           source build/envsetup.sh
-          lunch ${{ env.MAKEFILE_NAME }}-eng || lunch ${{ env.MAKEFILE_NAME }}-userdebug
-          make -j$(nproc --all) recoveryimage || make -j$(nproc --all) vendorbootimage || mka recoveryimage
+          lunch ${{ env.MAKEFILE_NAME }}-eng
+          mka vendorbootimage || mka recoveryimage || make -j$(nproc --all) vendorbootimage
 
       - name: Locate and Prepare Output Images
         run: |
