@@ -1,0 +1,17 @@
+# TWRP User Mount Flags for Advan Tab VX Lite (A1013)
+
+# Dynamic Partitions (Super)
+/super              emmc      /dev/block/by-name/super            flags=display="Super (Dynamic)";backup=1
+
+# Critical Firmware
+/boot               emmc      /dev/block/by-name/boot             flags=display="Boot";backup=1;flashimg=1;slotselect
+/dtbo               emmc      /dev/block/by-name/dtbo             flags=display="DTBO";backup=1;flashimg=1;slotselect
+/vbmeta             emmc      /dev/block/by-name/vbmeta           flags=display="VBMeta";backup=1;flashimg=1;slotselect
+/vbmeta_system      emmc      /dev/block/by-name/vbmeta_system    flags=display="VBMeta System";backup=1;flashimg=1;slotselect
+/vbmeta_vendor      emmc      /dev/block/by-name/vbmeta_vendor    flags=display="VBMeta Vendor";backup=1;flashimg=1;slotselect
+/persist            emmc      /dev/block/by-name/persist          flags=display="Persist";backup=1
+/prodnv             ext4      /dev/block/by-name/prodnv           flags=display="Product NV";backup=1
+
+# External Removable Storage
+/external_sd        vfat      /dev/block/mmcblk1p1   /dev/block/mmcblk1   flags=display="Micro SDcard";storage;wipeingui;removable
+/usb_otg            vfat      /dev/block/sda1        /dev/block/sda       flags=display="USB-OTG";storage;wipeingui;removable

@@ -1,0 +1,82 @@
+name: Build TWRP Recovery for Advan Tab VX Lite (A1013)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+env:
+  MANIFEST_URL: 'https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git'
+  MANIFEST_BRANCH: 'twrp-12.1'
+  DEVICE_PATH: 'device/advan/A1013'
+  DEVICE_NAME: 'A1013'
+  MAKEFILE_NAME: 'twrp_A1013'
+  BUILD_TARGET: 'recoveryimage'
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout Device Tree
+        uses: actions/checkout@v4
+        with:
+          path: ${{ env.DEVICE_PATH }}
+
+      - name: Free Disk Space
+        run: |
+          echo "===> Freeing disk space on runner..."
+          sudo rm -rf /usr/share/dotnet
+          sudo rm -rf /usr/local/lib/android
+          sudo rm -rf /opt/ghc
+          sudo rm -rf /opt/hostedtoolcache/CodeQL
+          sudo docker image prune -a -f || true
+          df -h
+
+      - name: Setup Build Environment
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y --no-install-recommends \
+            build-essential libncurses5 curl rsync git repo \
+            libssl-dev python3 python-is-python3 bison flex \
+            bc zip tar gawk ca-certificates openssh-client libxml2-utils
+          git config --global user.name "GitHub Actions"
+          git config --global user.email "actions@github.com"
+
+      - name: Initialize TWRP Minimal Manifest
+        run: |
+          mkdir -p ~/work/build
+          cd ~/work/build
+          echo "===> Initializing repo..."
+          repo init -u ${{ env.MANIFEST_URL }} -b ${{ env.MANIFEST_BRANCH }} --depth=1
+          echo "===> Syncing repo (shallow)..."
+          repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
+
+      - name: Copy Device Tree to Build Tree
+        run: |
+          mkdir -p ~/work/build/${{ env.DEVICE_PATH }}
+          rsync -av ${{ github.workspace }}/${{ env.DEVICE_PATH }}/ ~/work/build/${{ env.DEVICE_PATH }}/
+          ls -la ~/work/build/${{ env.DEVICE_PATH }}
+
+      - name: Build TWRP
+        run: |
+          cd ~/work/build
+          export ALLOW_MISSING_DEPENDENCIES=true
+          source build/envsetup.sh
+          lunch ${{ env.MAKEFILE_NAME }}-eng || lunch ${{ env.MAKEFILE_NAME }}-userdebug
+          make -j$(nproc --all) recoveryimage || make -j$(nproc --all) vendorbootimage || mka recoveryimage
+
+      - name: Locate and Prepare Output Images
+        run: |
+          mkdir -p ${{ github.workspace }}/output
+          cd ~/work/build/out/target/product/${{ env.DEVICE_NAME }}
+          find . -maxdepth 2 -name "*.img" -exec cp {} ${{ github.workspace }}/output/ \;
+          ls -lh ${{ github.workspace }}/output/
+
+      - name: Upload TWRP Recovery Image
+        uses: actions/upload-artifact@v4
+        with:
+          name: TWRP-A1013-Unisoc-T618
+          path: ${{ github.workspace }}/output/*.img
+          retention-days: 14

@@ -1,0 +1,17 @@
+#
+# Init script for Advan Tab VX Lite (UMS512 / T618) TWRP
+#
+
+on init
+    # Insmod display & touch modules early
+    insmod /vendor/lib/modules/sprd-drm.ko
+    insmod /vendor/lib/modules/mipi_driver.ko
+    insmod /vendor/lib/modules/pwm_bl.ko
+    insmod /vendor/lib/modules/leds-sc27xx-bltc.ko
+    insmod /vendor/lib/modules/hxchipset_83102e.ko
+    insmod /vendor/lib/modules/novatek_ts_spi.ko
+
+on boot
+    # Backlight permissions
+    chmod 0666 /sys/class/backlight/sprd_backlight/brightness
+    write /sys/class/backlight/sprd_backlight/brightness 180
