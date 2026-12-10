@@ -71,18 +71,21 @@ jobs:
           cp ${{ env.DEVICE_PATH }}/prebuilt/dtb.img out/target/product/${{ env.DEVICE_NAME }}/dtb.img
           cp ${{ env.DEVICE_PATH }}/prebuilt/dtb.img out/target/product/${{ env.DEVICE_NAME }}/dtb
 
-          mka vendorbootimage recoveryimage || mka vendorbootimage || mka recoveryimage
+          mka bootimage vendorbootimage recoveryimage || mka vendorbootimage || mka bootimage || mka recoveryimage
 
       - name: Locate and Prepare Output Images
         run: |
           mkdir -p ${{ github.workspace }}/output
           cd ~/work/build/out/target/product/${{ env.DEVICE_NAME }}
-          find . -maxdepth 2 -name "*.img" -exec cp {} ${{ github.workspace }}/output/ \;
+          echo "=== Files in product output directory ==="
+          ls -la
+          echo "=== Copying all recovery/boot images ==="
+          find . -maxdepth 2 \( -name "*.img" -o -name "ramdisk-recovery.*" \) -exec cp -v {} ${{ github.workspace }}/output/ \;
           ls -lh ${{ github.workspace }}/output/
 
       - name: Upload TWRP Recovery Image
         uses: actions/upload-artifact@v4
         with:
           name: TWRP-A1013-Unisoc-T618
-          path: ${{ github.workspace }}/output/*.img
+          path: ${{ github.workspace }}/output/*
           retention-days: 14
