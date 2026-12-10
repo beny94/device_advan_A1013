@@ -66,6 +66,12 @@ jobs:
           export TWRP_READ_ONLY_MOUNT=true
           source build/envsetup.sh
           lunch ${{ env.MAKEFILE_NAME }}-eng
+
+          # Ensure prebuilt dtb is directly present in product out dir for ninja rule
+          mkdir -p out/target/product/${{ env.DEVICE_NAME }}
+          cp ${{ env.DEVICE_PATH }}/prebuilt/dtb.img out/target/product/${{ env.DEVICE_NAME }}/dtb.img
+          cp ${{ env.DEVICE_PATH }}/prebuilt/dtb.img out/target/product/${{ env.DEVICE_NAME }}/dtb
+
           mka vendorbootimage || mka recoveryimage || make -j$(nproc --all) vendorbootimage
 
       - name: Locate and Prepare Output Images
