@@ -4,12 +4,12 @@
 
 on init
     # Insmod display & touch modules early
-    insmod /vendor/lib/modules/sprd-drm.ko
-    insmod /vendor/lib/modules/mipi_driver.ko
-    insmod /vendor/lib/modules/pwm_bl.ko
-    insmod /vendor/lib/modules/leds-sc27xx-bltc.ko
-    insmod /vendor/lib/modules/hxchipset_83102e.ko
-    insmod /vendor/lib/modules/novatek_ts_spi.ko
+    insmod /lib/modules/sprd-drm.ko
+    insmod /lib/modules/mipi_driver.ko
+    insmod /lib/modules/pwm_bl.ko
+    insmod /lib/modules/leds-sc27xx-bltc.ko
+    insmod /lib/modules/hxchipset_83102e.ko
+    insmod /lib/modules/novatek_ts_spi.ko
 
 on boot
     # Backlight permissions
