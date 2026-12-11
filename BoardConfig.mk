@@ -48,8 +48,7 @@ BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/dtbo.img
 BOARD_INCLUDE_DTB_IN_BOOTIMG := false
 BOARD_INCLUDE_RECOVERY_DTBO := true
 
-# Vendor Boot & Recovery Architecture (Android 12/13 GKI)
-BOARD_USES_RECOVERY_AS_BOOT := true
+# Vendor Boot Recovery Architecture (Android 12/13 GKI)
 BOARD_USES_VENDOR_BOOTIMAGE := true
 BOARD_BUILD_VENDOR_BOOT_IMAGE := true
 BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
