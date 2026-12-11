@@ -53,6 +53,13 @@ jobs:
           echo "===> Syncing repo (shallow)..."
           repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
 
+      - name: Apply TWRP 12.1 Core Build Patches
+        run: |
+          cd ~/work/build
+          echo "===> Patching build/make/core/Makefile to exclude vendor symlink collision in recovery rsync..."
+          sed -i 's/--exclude=sdcard/--exclude=sdcard --exclude=vendor/g' build/make/core/Makefile
+          grep -n "exclude=vendor" build/make/core/Makefile || true
+
       - name: Copy Device Tree to Build Tree
         run: |
           mkdir -p ~/work/build/${{ env.DEVICE_PATH }}
